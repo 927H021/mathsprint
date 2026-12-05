@@ -382,6 +382,10 @@ button{font-family:inherit; border:none; cursor:pointer;}
         <span><div class="act-t">Statistiques</div><div class="act-s" id="sessCountR">0 séance</div></span>
       </button>
     </div>
+    <button class="act-tile" id="lastBtn" style="display:none; width:100%; margin-top:8px; justify-content:center;">
+      <span class="act-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>
+      <span><div class="act-t">Revoir ma dernière partie</div><div class="act-s" id="lastSub"></div></span>
+    </button>
   </div>
 </div>
 
@@ -605,6 +609,8 @@ button{font-family:inherit; border:none; cursor:pointer;}
       $('challengeSub').textContent = wl ? wl+(wl>1?' calculs à retravailler':' calcul à retravailler') : (data.sessions.length ? 'Aucun point faible' : 'Joue d\'abord une séance');
       $('challengeBtn').classList.toggle('is-off', !wl); }
     $('streakNum').textContent = data.streak||0;
+    { const lr=data.lastRun, lb=$('lastBtn'); lb.style.display = lr ? 'flex' : 'none';
+      if(lr){ const [yy,mm,dd]=lr.d.split('-'); $('lastSub').textContent = lr.score+' pts · '+lr.ok+' bonne'+(lr.ok>1?'s':'')+' · '+dd+'/'+mm+(lr.inv?' · inversé':''); } }
     $('streakLabel').textContent = (data.streak||0)>1 ? 'jours d\'affilée' : 'jour d\'affilée';
     // 7 derniers jours : météo du jour (même code couleur que le calendrier)
     const wm=dayWeatherMap(), today=localDay(), JL=['D','L','M','M','J','V','S'];
@@ -703,12 +709,12 @@ button{font-family:inherit; border:none; cursor:pointer;}
   }
 
   let cur, timeLeft, score, correctCount, wrongCount, combo, tickHandle, answerBuf, times=[], mistakes=[], attempts=[], corrects=[], qTries=0, qid=0, beginTs=0, lastOkTs=0;
-  let drillInv=false, invA='', invB='', invStage='A', lockInput=false, okKey=null;
+  let runDur=60, drillInv=false, invA='', invB='', invStage='A', lockInput=false, okKey=null;
 
   function startDrill(){
     drillInv = (mode==='inv' && !challengeMode);
     score=0; correctCount=0; wrongCount=0; combo=0; diff=level===1?20:level===2?35:level===3?50:65; times=[]; mistakes=[]; attempts=[]; corrects=[]; qTries=0; qid=0; answerBuf=''; recentKeys=[];
-    timeLeft=duration;
+    runDur=duration; timeLeft=duration;
     $('timerEl').textContent=timeLeft; $('timerEl').classList.remove('warn');
     $('scoreEl').textContent='0'; $('comboEl').classList.remove('show');
     runCountdown();
@@ -936,16 +942,32 @@ button{font-family:inherit; border:none; cursor:pointer;}
     save(data);
     sound.end();
 
-    $('finalScore').textContent=score;
-    $('finalBestNote').textContent = inv ? (isBest? '🏆 nouveau record inversé' : 'record inversé : '+(data.bestInv||0)) : (isBest? '🏆 nouveau record personnel' : 'record personnel : '+data.best);
-    $('finalBestNote').classList.toggle('is-best', isBest);
-    $('bigCorrect').textContent=correctCount;
-    $('bigWrong').textContent=wrongCount;
-    $('errCountR').textContent = mistakes.length + (mistakes.length>1?' erreurs':' erreur');
-    $('rpm').textContent=rpm; $('acc').textContent=acc+'%'; $('avgT').textContent=avgT.toFixed(1)+'s';
-    renderWeather(acc, rpm, total>0);
+    const note = inv ? (isBest? '🏆 nouveau record inversé' : 'record inversé : '+(data.bestInv||0)) : (isBest? '🏆 nouveau record personnel' : 'record personnel : '+data.best);
+    // instantané de la dernière partie : permet de la revoir depuis l'accueil
+    data.lastRun={d:today, score, ok:correctCount, err:wrongCount, acc, rpm, avgT, dur:duration, inv, isBest, note, times:times.slice(), mistakes:mistakes.slice(), attempts:attempts.slice(), corrects:corrects.slice()};
+    try{ save(data); }catch(e){ delete data.lastRun; save(data); }
+    paintResults(data.lastRun);
     refreshHome();
     show('results');
+  }
+
+  function paintResults(r){
+    $('finalScore').textContent=r.score;
+    $('finalBestNote').textContent=r.note;
+    $('finalBestNote').classList.toggle('is-best', !!r.isBest);
+    $('bigCorrect').textContent=r.ok;
+    $('bigWrong').textContent=r.err;
+    $('errCountR').textContent = r.mistakes.length + (r.mistakes.length>1?' erreurs':' erreur');
+    $('rpm').textContent=r.rpm; $('acc').textContent=r.acc+'%'; $('avgT').textContent=r.avgT.toFixed(1)+'s';
+    renderWeather(r.acc, r.rpm, (r.ok+r.err)>0);
+  }
+
+  // Revoir la dernière partie jouée (résultats + détails), même après un redémarrage de l'app
+  function reviewLast(){
+    const r=data.lastRun; if(!r) return;
+    score=r.score; correctCount=r.ok; wrongCount=r.err; times=r.times||[]; mistakes=r.mistakes||[]; attempts=r.attempts||[]; corrects=r.corrects||[];
+    runDur=r.dur; drillInv=!!r.inv;
+    paintResults(r); show('results');
   }
 
   function plural(n,s,p){ return n+' '+(n>1?p:s); }
@@ -1067,7 +1089,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
       // Paliers : 40 / 30 / 24 rép./min (équivalents à 1,5 s / 2 s / 2,5 s par réponse)
       const rpmCls = r => r>=40 ? 'p-fast' : (r>=30 ? 'p-top' : (r>=24 ? 'p-mid' : 'p-low'));
       const rpmIcon = r => r>=40 ? '⚡' : (r>=30 ? '✓' : (r>=24 ? '~' : '🐢'));
-      const overall = Math.round(corrects.length/(duration/60));
+      const overall = Math.round(corrects.length/(runDur/60));
       sub = corrects.length ? ('Rythme moyen de la séance : '+overall+' rép./min') : '';
       if(!corrects.length){ html='<div class="err-empty">Aucune bonne réponse cette séance</div>'; }
       else{
@@ -1078,7 +1100,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
           cum:(i+1)*60/Math.max(c.at,0.1),
           trend: i+1>=WIN ? WIN*60/Math.max(c.at-(i+1-WIN>0? corrects[i-WIN].at : 0),0.1) : null
         }));
-        rpmChartData={ser, duration, overall};
+        rpmChartData={ser, duration:runDur, overall};
         html = `<div class="rc-legend"><span class="k1">Cumul</span>${ser.some(p=>p.trend!==null)?'<span class="k2">Tendance (3 dernières réponses)</span>':''}</div>`
           + `<div class="rc-wrap" id="rcWrap"><svg id="rcSvg" role="img" aria-label="Courbe du rythme cumulé et de la tendance au cours de la séance"></svg><div class="rc-tip" id="rcTip"></div></div>`
           + `<div class="legend" style="margin-top:6px;"><span class="l-fast">⚡ 40 et plus</span><span class="l-top">30 à 40</span><span class="l-mid">24 à 30</span><span class="l-low">moins de 24</span></div>`
@@ -1086,7 +1108,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
           + `<details class="rc-details"><summary>Voir le tableau détaillé</summary><table class="dtable"><thead><tr><th>N°</th><th>Calcul</th><th class="r">Cumul</th><th class="r">Tendance</th></tr></thead><tbody>`
           + ser.map(p=>{ const r=Math.round(p.cum), cls=rpmCls(r);
               return `<tr class="${cls}"><td class="n">${p.i}</td><td class="m">${p.q}</td><td class="m r">${r}/min</td><td class="m r">${p.trend===null?'—':Math.round(p.trend)+'/min'}</td></tr>`; }).join('')
-          + `<tr><td class="n"></td><td class="m"><b>Fin (${duration} s)</b></td><td class="m r"><b>${overall}/min</b></td><td class="r"></td></tr>`
+          + `<tr><td class="n"></td><td class="m"><b>Fin (${runDur} s)</b></td><td class="m r"><b>${overall}/min</b></td><td class="r"></td></tr>`
           + `</tbody></table></details>`;
       }
     }else if(type==='time'){
@@ -1135,6 +1157,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
     level=2; duration=60; challengeMode=true; startDrill();
   };
   $('homeBtn').onclick=()=>show('home');
+  $('lastBtn').onclick=reviewLast;
   $('statsBtn').onclick=openStats;
   $('statsBack').onclick=()=>show('home');
 
