@@ -294,8 +294,35 @@ button{font-family:inherit; border:none; cursor:pointer;}
 .cal-cell.w-rain{background:linear-gradient(135deg,#34445C,#5B6E88); border-color:transparent;}
 .cal-cell[class*="w-"] .dn{color:rgba(255,255,255,.85);}
 .cal-cell.today{outline:2px solid var(--accent); outline-offset:1px;}
+.hero-card.is-platinum{background:linear-gradient(135deg,#F2F5F9,#AAB6C4); color:#1F2A36;}
+.hero-card.is-platinum .hc-week{border-top-color:rgba(31,42,54,.22);} .hero-card.is-platinum .hc-day{color:rgba(31,42,54,.78);} .hero-card.is-platinum .hc-day.today{color:#1F2A36;} .hero-card.is-platinum .hc-day.today i{box-shadow:0 0 0 2px #1F2A36;}
+.hero-card.is-platinum .hc-day i{background:rgba(31,42,54,.15);}
+.hero-card.is-platinum .hc-day i.w3{background:#2A3544;} .hero-card.is-platinum .hc-day i.w2{background:rgba(31,42,54,.55);} .hero-card.is-platinum .hc-day i.w1{background:rgba(31,42,54,.4);} .hero-card.is-platinum .hc-day i.w0{background:rgba(31,42,54,.3);}
+.gold-card.is-platinum{background:linear-gradient(135deg,#F2F5F9,#AAB6C4); border-color:#8B97A8; color:#1F2A36; box-shadow:0 10px 24px -14px #8B97A8;}
+.gold-card.is-platinum .g-s{color:rgba(31,42,54,.82);}
+.gold-card.is-platinum .gold-dots i{background:rgba(31,42,54,.22);} .gold-card.is-platinum .gold-dots i.bar b{background:#2A3544;}
+.cal-cell.gold.tier-platinum{box-shadow:0 0 0 2px #8B97A8;} .cal-cell.gold.tier-platinum::after{color:#EAF0F7;}
+.hero-card.is-diamant{background:linear-gradient(135deg,#B4EAFF,#3F8FF2); color:#05203D;}
+.hero-card.is-diamant .hc-week{border-top-color:rgba(5,32,61,.22);} .hero-card.is-diamant .hc-day{color:rgba(5,32,61,.78);} .hero-card.is-diamant .hc-day.today{color:#05203D;} .hero-card.is-diamant .hc-day.today i{box-shadow:0 0 0 2px #05203D;}
+.hero-card.is-diamant .hc-day i{background:rgba(5,32,61,.15);}
+.hero-card.is-diamant .hc-day i.w3{background:#05203D;} .hero-card.is-diamant .hc-day i.w2{background:rgba(5,32,61,.55);} .hero-card.is-diamant .hc-day i.w1{background:rgba(5,32,61,.4);} .hero-card.is-diamant .hc-day i.w0{background:rgba(5,32,61,.3);}
+.gold-card.is-diamant{background:linear-gradient(135deg,#B4EAFF,#3F8FF2); border-color:#2A72D2; color:#05203D; box-shadow:0 10px 24px -14px #2A72D2;}
+.gold-card.is-diamant .g-s{color:rgba(5,32,61,.82);}
+.gold-card.is-diamant .gold-dots i{background:rgba(5,32,61,.22);} .gold-card.is-diamant .gold-dots i.bar b{background:#05203D;}
+.cal-cell.gold.tier-diamant{box-shadow:0 0 0 2px #2A72D2;} .cal-cell.gold.tier-diamant::after{color:#B4EAFF;}
+.hero-card.is-infinite{background:linear-gradient(135deg,#2B1560,#7C3FE6); color:#F5EDFF;}
+.hero-card.is-infinite .hc-week{border-top-color:rgba(245,237,255,.22);} .hero-card.is-infinite .hc-day{color:rgba(245,237,255,.78);} .hero-card.is-infinite .hc-day.today{color:#F5EDFF;} .hero-card.is-infinite .hc-day.today i{box-shadow:0 0 0 2px #F5EDFF;}
+.hero-card.is-infinite .hc-day i{background:rgba(245,237,255,.15);}
+.hero-card.is-infinite .hc-day i.w3{background:#FFFFFF;} .hero-card.is-infinite .hc-day i.w2{background:rgba(245,237,255,.55);} .hero-card.is-infinite .hc-day i.w1{background:rgba(245,237,255,.4);} .hero-card.is-infinite .hc-day i.w0{background:rgba(245,237,255,.3);}
+.gold-card.is-infinite{background:linear-gradient(135deg,#2B1560,#7C3FE6); border-color:#A072FF; color:#F5EDFF; box-shadow:0 10px 24px -14px #A072FF;}
+.gold-card.is-infinite .g-s{color:rgba(245,237,255,.82);}
+.gold-card.is-infinite .gold-dots i{background:rgba(245,237,255,.22);} .gold-card.is-infinite .gold-dots i.bar b{background:#FFFFFF;}
+.cal-cell.gold.tier-infinite{box-shadow:0 0 0 2px #A072FF;} .cal-cell.gold.tier-infinite::after{color:#2B1560;}
+.gold-dots i.bar{position:relative; overflow:hidden;} .gold-dots i.bar b{display:block; height:100%; border-radius:6px; background:#E3A400; transition:width .4s;}
+.gold-card.is-gold .gold-dots i.bar b{background:#3B2A00;}
+.hero-card.is-infinite, .gold-card.is-infinite{box-shadow:0 10px 28px -12px rgba(124,63,230,.75);}
 .cal-cell.gold{box-shadow:0 0 0 2px #E3A400;}
-.cal-cell.gold::after{content:'★'; position:absolute; top:2px; right:4px; font-size:10px; color:#FFD34D; z-index:1;}
+.cal-cell.gold::after{content:attr(data-sym); position:absolute; top:2px; right:4px; font-size:10px; color:#FFD34D; z-index:1;}
 .m-sum{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin-top:12px; font-size:12px; color:var(--muted);}
 .m-sum b{color:var(--ink); font-weight:700;}
 .m-sum span::before{content:''; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--line);}
@@ -503,6 +530,12 @@ button{font-family:inherit; border:none; cursor:pointer;}
       save(data);
     } }
 
+  const TIERS=[
+    {min:7,  key:'gold',     name:'Gold',     sym:'★'},
+    {min:14, key:'platinum', name:'Platinum', sym:'✦'},
+    {min:21, key:'diamant',  name:'Diamant',  sym:'◆'},
+    {min:30, key:'infinite', name:'Infinite', sym:'∞'}
+  ];
   let duration=60, level=1, mode=(data.mode==='inv'?'inv':'cls');
 
   // Retour haptique : vibration (Android) ou « interrupteur » invisible qui déclenche le Taptic Engine (iPhone, iOS 17.4+).
@@ -621,9 +654,9 @@ button{font-family:inherit; border:none; cursor:pointer;}
       el.innerHTML='<i class="'+(wm[day]!==undefined?'w'+wm[day]:'')+'"></i>'+JL[new Date(y,m-1,d).getDay()];
       wk.appendChild(el);
     }
-    const gold=sunnyRuns().current>=7;
-    $('heroCard').classList.toggle('is-gold', gold);
-    $('heroTitle').textContent = gold ? '★ Statut Gold' : 'Série en cours';
+    const tr=tierOf(sunnyRuns().current);
+    setTierClass($('heroCard'), tr);
+    $('heroTitle').textContent = tr ? tr.sym+' Statut '+tr.name : 'Série en cours';
   }
   $('heroCard').onclick=()=>openStats();
   refreshHome();
@@ -1175,6 +1208,10 @@ button{font-family:inherit; border:none; cursor:pointer;}
     });
     return m;
   }
+  // Paliers de série (jours de beau temps d'affilée)
+  function tierOf(n){ let t=null; TIERS.forEach(x=>{ if(n>=x.min) t=x; }); return t; }
+  function nextTierOf(n){ return TIERS.find(x=>n<x.min)||null; }
+  function setTierClass(el,t){ TIERS.forEach(x=>el.classList.remove('is-'+x.key)); if(t) el.classList.add('is-'+t.key); }
   // Séries de jours consécutifs en beau temps (indice 3).
   function sunnyRuns(){
     const wm=dayWeatherMap();
@@ -1189,21 +1226,32 @@ button{font-family:inherit; border:none; cursor:pointer;}
     const lastEnd=last? last[last.length-1]:null;
     const current = (last && (lastEnd===today || lastEnd===yest)) ? last.length : 0;
     const best = runs.reduce((a,r)=>Math.max(a,r.length),0);
-    const goldDays=new Set(); runs.forEach(r=>{ if(r.length>=7) r.forEach(d=>goldDays.add(d)); });
-    return {current, best, goldDays};
+    const goldDays=new Set(), dayTier=new Map();
+    runs.forEach(r=>{ const t=tierOf(r.length); if(t){ r.forEach(d=>{ goldDays.add(d); dayTier.set(d,t); }); } });
+    return {current, best, goldDays, dayTier};
   }
   const now0=new Date(); let viewY=now0.getFullYear(), viewM=now0.getMonth();
 
   function renderGold(){
-    const r=sunnyRuns(), best=Math.max(r.best, data.goldBest||0);
-    const card=$('goldCard'); const gold=r.current>=7;
-    card.classList.toggle('is-gold', gold);
-    let t,sub,on;
-    if(gold){ t='★ Statut Gold'; sub=r.current+' jours de beau temps d\'affilée. Continue !'; on=7; }
-    else if(best>=7){ t='★ Gold déjà obtenu'; sub='Série en cours : '+r.current+' / 7 · record : '+best+' jours'; on=r.current; }
-    else { t='Statut Gold'; sub=r.current+' / 7 jours de beau temps d\'affilée'; on=r.current; }
-    card.innerHTML='<div class="g-t">'+t+'</div><div class="g-s">'+sub+'</div><div class="gold-dots">'+
-      [...Array(7)].map((_,i)=>'<i class="'+(i<on?'on':'')+'"></i>').join('')+'</div>';
+    const r=sunnyRuns(), cur=r.current, best=Math.max(r.best, data.goldBest||0);
+    const card=$('goldCard'), tc=tierOf(cur), tb=tierOf(best), nx=nextTierOf(cur);
+    setTierClass(card, tc);
+    const jours=n=>n+' jour'+(n>1?'s':'');
+    let t,sub,pct;
+    if(tc){
+      t=tc.sym+' Statut '+tc.name;
+      sub = nx ? 'Encore '+jours(nx.min-cur)+' de beau temps d\u2019affilée pour accéder au statut '+nx.name+'.' : 'Palier maximal atteint. Continue, ta série compte toujours !';
+      pct = nx ? (cur-tc.min)/(nx.min-tc.min) : 1;
+    }else if(tb){
+      t=tb.sym+' '+tb.name+' déjà obtenu';
+      sub='Encore '+jours(nx.min-cur)+' de beau temps d\u2019affilée pour retrouver le statut '+nx.name+'.';
+      pct=cur/nx.min;
+    }else{
+      t='Statut Gold';
+      sub='Encore '+jours(nx.min-cur)+' de beau temps d\u2019affilée pour accéder au statut '+nx.name+'.';
+      pct=cur/nx.min;
+    }
+    card.innerHTML='<div class="g-t">'+t+'</div><div class="g-s">'+sub+'</div><div class="gold-dots"><i class="bar"><b style="width:'+Math.round(Math.max(0,Math.min(1,pct))*100)+'%"></b></i></div>';
   }
 
   // ---- Statistiques d'une journée ----
@@ -1247,7 +1295,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDay(); });
 
   function renderMonth(){
-    const wm=dayWeatherMap(), gd=sunnyRuns().goldDays, today=localDay();
+    const wm=dayWeatherMap(), gd=sunnyRuns().dayTier, today=localDay();
     const first=new Date(viewY,viewM,1), nDays=new Date(viewY,viewM+1,0).getDate();
     const lead=(first.getDay()+6)%7; // lundi = 0
     $('monthTitle').textContent=MONTHS[viewM]+' '+viewY;
@@ -1266,7 +1314,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
         const w=WEATHER[wm[key]]; c.classList.add(w.cls); c.insertAdjacentHTML('beforeend', w.svg);
         c.setAttribute('aria-label', d+' '+MONTHS[viewM]+' : '+w.label);
         counts[wm[key]]++; played++;
-        if(gd.has(key)) c.classList.add('gold');
+        if(gd.has(key)){ c.classList.add('gold'); const tt=gd.get(key); c.classList.add('tier-'+tt.key); c.dataset.sym=tt.sym; }
       }
       cal.appendChild(c);
     }
@@ -1304,7 +1352,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
   ];
   const STATS_TOUR=[
     {sel:'#cal', t:'<b>Touche un jour</b>Tu vois alors son record, le nombre de séances, les erreurs et la précision. Chaque case montre la météo de la journée.'},
-    {sel:'#goldCard', t:'<b>Statut Gold</b>7 jours de beau temps d\u2019affilée te font gagner le statut Gold.'},
+    {sel:'#goldCard', t:'<b>Statuts de série</b>Beau temps d\u2019affilée : Gold à 7 jours, Platinum à 14, Diamant à 21 et Infinite à 30.'},
     {sel:'.month-nav', t:'<b>Changer de mois</b>Utilise les flèches pour parcourir les mois précédents.'}
   ];
   let tourSteps=[], tourI=0, tourDone=null;
