@@ -348,10 +348,18 @@ button{font-family:inherit; border:none; cursor:pointer;}
 .gold-card.is-infinite .g-s{color:rgba(255,237,184,.9);}
 .gold-card.is-infinite .gold-dots i{background:rgba(255,237,184,.22);} .gold-card.is-infinite .gold-dots i.bar b{background:#FFE49A; box-shadow:0 0 8px rgba(255,196,70,.95);}
 .cal-cell.gold.tier-infinite{box-shadow:0 0 0 2px #F3C554, 0 0 9px rgba(255,196,70,.95);} .cal-cell.gold.tier-infinite::after{color:#FFE08A; text-shadow:0 0 4px rgba(255,196,70,.95);}
+.hero-card.is-diamant, .gold-card.is-diamant{--gl:rgba(110,175,255,.85); --sp:#EAF6FF; color:#EAF4FF;
+  background:radial-gradient(ellipse at 88% 0%,rgba(150,205,255,.5),transparent 52%),radial-gradient(ellipse at 0% 100%,rgba(45,100,215,.55),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 15px),linear-gradient(135deg,#040A1C,#0A2062 55%,#071642);
+  box-shadow:inset 0 0 0 1.5px #D3EBFF, inset 0 0 0 4px rgba(211,235,255,.2), 0 14px 34px -10px rgba(70,140,255,.75);}
+.hero-card.is-diamant .hc-week{border-top-color:rgba(211,235,255,.28);} .hero-card.is-diamant .hc-day{color:rgba(234,244,255,.82);} .hero-card.is-diamant .hc-day.today{color:#fff;} .hero-card.is-diamant .hc-day.today i{box-shadow:0 0 0 2px #fff;}
+.hero-card.is-diamant .hc-day i{background:rgba(234,244,255,.16);} .hero-card.is-diamant .hc-day i.w3{background:#E3F2FF;} .hero-card.is-diamant .hc-day i.w2{background:rgba(234,244,255,.55);} .hero-card.is-diamant .hc-day i.w1{background:rgba(234,244,255,.4);} .hero-card.is-diamant .hc-day i.w0{background:rgba(234,244,255,.28);}
+.gold-card.is-diamant .g-s{color:rgba(234,244,255,.9);} .gold-card.is-diamant .gold-dots i{background:rgba(234,244,255,.22);} .gold-card.is-diamant .gold-dots i.bar b{background:linear-gradient(90deg,#BFE0FF,#FFFFFF); box-shadow:0 0 8px rgba(120,185,255,.9);}
+.hero-card.is-diamant .hero-num, .gold-card.is-diamant .g-t{text-shadow:0 0 14px rgba(150,205,255,.7);}
+.cal-cell.gold.tier-diamant{box-shadow:0 0 0 2px #BFE0FF, 0 0 9px rgba(110,175,255,.9);}
 .hero-card.is-infinite, .gold-card.is-infinite{background-size:100% 100%, 100% 100%, 100% 100%, 100% 100%;}
 .hero-card.is-infinite .hero-num, .gold-card.is-infinite .g-t{text-shadow:0 0 14px rgba(255,196,70,.65);}
 .hero-card.is-infinite .hero-label, .hero-card.is-infinite .hc-title{color:#FFE9A8;}
-.hero-card.is-diamant .hero-num, .hero-card.is-platinum .hero-num{text-shadow:0 1px 0 rgba(255,255,255,.7);}
+.hero-card.is-platinum .hero-num{text-shadow:0 1px 0 rgba(255,255,255,.7);}
 .gold-dots i.bar{position:relative; overflow:hidden;} .gold-dots i.bar b{display:block; height:100%; border-radius:6px; background:#E3A400; transition:width .4s;}
 .gold-card.is-gold .gold-dots i.bar b{background:#3B2A00;}
 .hero-card.is-infinite, .gold-card.is-infinite{box-shadow:0 10px 28px -12px rgba(124,63,230,.75);}
@@ -691,7 +699,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
     }
     const tr=tierOf(sunnyRuns().current);
     setTierClass($('heroCard'), tr);
-    $('heroTitle').textContent = tr ? 'Statut '+tr.name : 'Série en cours';
+    $('heroTitle').textContent = tr ? tr.name : 'Série en cours';
     $('heroBadge').innerHTML = tr ? badgeSVG(tr.key,'h') : '';
   }
   $('heroCard').onclick=()=>openStats();
@@ -1249,7 +1257,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
     const g=(id,a,bb,c)=>'<linearGradient id="'+id+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset=".5" stop-color="'+bb+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';
     if(k==='gold') return '<svg viewBox="0 0 48 48"><defs>'+g('bg',"#FFF6C8","#F2BC2E","#B07800")+'</defs><circle cx="24" cy="24" r="21" fill="url(#bg'+u+')" stroke="#8A5E00" stroke-width="2"/><polygon points="24,9 28.6,19 39.5,20.3 31.4,27.7 33.7,38.5 24,33 14.3,38.5 16.6,27.7 8.5,20.3 19.4,19" fill="#FFF8DC" stroke="#8A5E00" stroke-width="1.4" stroke-linejoin="round"/></svg>';
     if(k==='platinum') return '<svg viewBox="0 0 48 48"><defs>'+g('bp',"#FFFFFF","#B8C7DB","#6C86A8")+g('bc',"#FFFFFF","#DDE6F2","#7F98BA")+'</defs><circle cx="24" cy="24" r="22" fill="url(#bp'+u+')" stroke="#4E6A8E" stroke-width="2"/><circle cx="24" cy="24" r="18" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/><path d="M11 32 L13.5 16 L19.5 23 L24 12 L28.5 23 L34.5 16 L37 32 Z" fill="url(#bc'+u+')" stroke="#26405F" stroke-width="1.6" stroke-linejoin="round"/><rect x="11.5" y="33" width="25" height="4.5" rx="1.6" fill="#26405F"/><circle cx="13.5" cy="15" r="1.8" fill="#fff"/><circle cx="24" cy="11" r="2" fill="#fff"/><circle cx="34.5" cy="15" r="1.8" fill="#fff"/></svg>';
-    if(k==='diamant') return '<svg viewBox="0 0 48 48"><defs>'+g('bd',"#FFFFFF","#8FE3FF","#6A7BFF")+'</defs><polygon points="14,8 34,8 44,19 24,44 4,19" fill="url(#bd'+u+')" stroke="#1E5FB8" stroke-width="2" stroke-linejoin="round"/><polygon points="14,8 24,19 34,8" fill="#fff" opacity=".85"/><polygon points="4,19 24,19 14,8" fill="#BFEFFF" opacity=".9"/><polygon points="44,19 24,19 34,8" fill="#D8C8FF" opacity=".9"/><polygon points="4,19 24,19 24,44" fill="#6FC7FF" opacity=".75"/><polygon points="44,19 24,19 24,44" fill="#9B8CFF" opacity=".7"/><path d="M14 8 L24 19 L34 8 M4 19 H44 M24 19 V44" fill="none" stroke="#1E5FB8" stroke-width="1.1" opacity=".7"/></svg>';
+    if(k==='diamant') return '<svg viewBox="0 0 48 48"><defs>'+g('bd',"#FFFFFF","#BFE0FF","#4F86D0")+'</defs><polygon points="13,9 35,9 44,19 24,44 4,19" fill="url(#bd'+u+')" stroke="#0B2A66" stroke-width="1.8" stroke-linejoin="round"/><polygon points="13,9 24,19 35,9" fill="#FFFFFF"/><polygon points="4,19 24,19 13,9" fill="#D5EBFF"/><polygon points="44,19 24,19 35,9" fill="#A9D0F7"/><polygon points="4,19 24,19 24,44" fill="#6FA4E3"/><polygon points="44,19 24,19 24,44" fill="#3F73C4"/><polygon points="14,19 24,19 24,34" fill="#9CC6F2" opacity=".9"/><path d="M13 9 L24 19 L35 9 M4 19 H44 M24 19 V44 M14 19 L24 44 M34 19 L24 44" fill="none" stroke="#0B2A66" stroke-width=".9" opacity=".65"/><path d="M9 12 L11 15 L9 18 L7 15Z" fill="#fff"/></svg>';
     return '<svg viewBox="0 0 48 48"><defs>'+g('bi',"#FFF2C2","#F0B93A","#A86F00")+'</defs><circle cx="24" cy="24" r="22" fill="#12062A" stroke="url(#bi'+u+')" stroke-width="3"/><circle cx="24" cy="24" r="17.5" fill="none" stroke="url(#bi'+u+')" stroke-width="1" opacity=".8"/><path d="M24 24 C24 16 15 14 12.5 20 C10.5 25.5 15 31 20 28.5 C22.5 27.2 24 24 24 24 C24 24 25.5 20.8 28 19.5 C33 17 37.5 22.5 35.5 28 C33 34 24 32 24 24 Z" fill="none" stroke="url(#bi'+u+')" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
   function tierOf(n){ let t=null; TIERS.forEach(x=>{ if(n>=x.min) t=x; }); return t; }
@@ -1282,7 +1290,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
     const jours=n=>n+' jour'+(n>1?'s':'');
     let t,sub,pct;
     if(tc){
-      t='Statut '+tc.name;
+      t=tc.name;
       sub = nx ? 'Encore '+jours(nx.min-cur)+' de beau temps d\u2019affilée pour accéder au statut '+nx.name+'.' : 'Palier maximal atteint. Continue, ta série compte toujours !';
       pct = nx ? (cur-tc.min)/(nx.min-tc.min) : 1;
     }else if(tb){
@@ -1290,7 +1298,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
       sub='Encore '+jours(nx.min-cur)+' de beau temps d\u2019affilée pour retrouver le statut '+nx.name+'.';
       pct=cur/nx.min;
     }else{
-      t='Statut Gold';
+      t='Gold';
       sub='Encore '+jours(nx.min-cur)+' de beau temps d\u2019affilée pour accéder au statut '+nx.name+'.';
       pct=cur/nx.min;
     }
