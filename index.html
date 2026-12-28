@@ -364,6 +364,7 @@ button{font-family:inherit; border:none; cursor:pointer;}
 *{scrollbar-width:none;}
 *::-webkit-scrollbar{display:none; width:0; height:0;}
 
+<<<<<<< /tmp/pwa.v28.html
 /* PWA : les encarts sont déjà gérés par .screen, on retire le doublon sur :root */
 :root{padding-top:0 !important; padding-bottom:0 !important;}
 @media (display-mode: standalone){
@@ -371,6 +372,74 @@ button{font-family:inherit; border:none; cursor:pointer;}
   #drill{padding-top:calc(env(safe-area-inset-top,0px) + 22px);}
   .weather{margin-top:calc(env(safe-area-inset-top,0px) + 18px);}
 }
+=======
+/* ===== HABILLAGE INFINITE (actif tant que la série est au palier Infinite) ===== */
+html[data-skin="infinite"]{--bg:#03030c; --ink:#FFF1D0; --muted:#A99BCB; --line:rgba(241,199,96,.26); --accent:#F3CC6B; --accent-soft:rgba(243,204,107,.14); --card:rgba(18,14,44,.66); --good:#5BE0A2; --bad:#FF7A86; --warn:#F4B64A; --fast:#58F0B0; --s1:#7FB0FF; --s2:#F3A35E; color-scheme:dark;}
+html[data-skin="infinite"] body{background:#03030c;}
+#sky{display:none; position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; background:var(--sky,#03030c) center/cover no-repeat;}
+#sky i, #infIntro i.sl{position:absolute; inset:0; display:block;}
+#sky .s1, #infIntro .s1{background:var(--stars1) 0 0/360px 360px; animation:twA 6s ease-in-out infinite;}
+#sky .s2, #infIntro .s2{background:var(--stars2) 40px 90px/300px 300px; animation:twB 7.5s ease-in-out infinite;}
+#sky .sh{inset:auto; left:-25%; top:11%; width:150px; height:1.6px; background:linear-gradient(90deg,rgba(255,240,200,0),#FFF6DC); filter:drop-shadow(0 0 4px #FFD98A); opacity:0; animation:shoot 12s linear infinite 4s;}
+@keyframes twA{0%,100%{opacity:.95;} 50%{opacity:.3;}}
+@keyframes twB{0%,100%{opacity:.35;} 50%{opacity:.95;}}
+@keyframes shoot{0%{transform:translate(0,0) rotate(24deg); opacity:0;} 2%{opacity:1;} 9%{transform:translate(125vw,57vw) rotate(24deg); opacity:0;} 100%{transform:translate(125vw,57vw) rotate(24deg); opacity:0;}}
+html[data-skin="infinite"] #sky{display:block;}
+html[data-skin="infinite"] .screen{position:relative; z-index:1;}
+html[data-skin="infinite"] .actions::before{background:linear-gradient(to bottom,rgba(3,3,12,0),rgba(3,3,12,.4));}
+html[data-skin="infinite"] .brand{font-family:'Cormorant Garamond','Crimson Text',ui-serif,Georgia,serif; font-weight:700; font-size:16.5px; letter-spacing:.06em; text-transform:uppercase; color:#FFF1D0; text-shadow:0 0 14px rgba(241,199,96,.45);}
+html[data-skin="infinite"] .brand span{color:#F3CC6B;}
+html[data-skin="infinite"] .mode-btn{background:rgba(20,16,50,.72); border:1px solid rgba(241,199,96,.5); color:#F6DFA0;}
+html[data-skin="infinite"] .mode-btn.inv{background:rgba(120,30,55,.65);}
+html[data-skin="infinite"] .best-pill, html[data-skin="infinite"] .act-tile, html[data-skin="infinite"] .setup, html[data-skin="infinite"] .stat-card, html[data-skin="infinite"] .big-cc, html[data-skin="infinite"] .btn-secondary, html[data-skin="infinite"] .err-row, html[data-skin="infinite"] .key{-webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);}
+html[data-skin="infinite"] .setup{box-shadow:0 14px 34px -22px rgba(120,90,255,.6), inset 0 1px 0 rgba(255,236,180,.12);}
+html[data-skin="infinite"] .seg{background:rgba(3,3,12,.55);}
+html[data-skin="infinite"] .tchip{background:rgba(3,3,12,.5);}
+html[data-skin="infinite"] .chip.sel, html[data-skin="infinite"] .tchip.sel{box-shadow:0 0 14px -2px rgba(241,199,96,.45);}
+html[data-skin="infinite"] .btn-pill{background:linear-gradient(180deg,#FFEDB4 0%,#F3CC6B 46%,#C48C1C 100%); color:#2A1A00; box-shadow:0 12px 28px -10px rgba(241,199,96,.75), 0 0 0 1px rgba(255,236,170,.55), inset 0 1px 0 rgba(255,255,255,.75);}
+html[data-skin="infinite"] .btn-pill svg{fill:currentColor;}
+html[data-skin="infinite"] .btn-primary{background:linear-gradient(180deg,#FFEDB4,#F3CC6B 50%,#C48C1C); color:#2A1A00;}
+html[data-skin="infinite"] .act-ico{box-shadow:inset 0 0 0 1px rgba(241,199,96,.35);}
+/* partie */
+html[data-skin="infinite"] .cd-num{color:#F3CC6B; text-shadow:0 0 28px rgba(241,199,96,.75), 0 0 80px rgba(150,110,255,.65);}
+html[data-skin="infinite"] .game-card{position:relative; background:radial-gradient(120% 90% at 50% 40%,rgba(120,92,225,.42),rgba(12,9,34,.93) 64%), var(--stars2) 0 0/260px 260px; border:1px solid rgba(241,199,96,.6); box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 18px 40px -14px rgba(120,80,255,.6), 0 0 30px -6px rgba(241,199,96,.4), inset 0 0 44px rgba(130,100,255,.2);}
+html[data-skin="infinite"] .game-card::before{content:''; position:absolute; inset:7px; border-radius:16px; border:1px solid rgba(241,199,96,.3); pointer-events:none;}
+html[data-skin="infinite"] .corner{color:#F3CC6B; text-shadow:0 0 8px rgba(241,199,96,.6);}
+html[data-skin="infinite"] .question{color:#FFF1D0; text-shadow:0 0 18px rgba(241,199,96,.45);}
+html[data-skin="infinite"] .answer{text-shadow:0 0 14px rgba(241,199,96,.5);}
+html[data-skin="infinite"] .key{background:rgba(20,16,48,.62); border-color:rgba(241,199,96,.24); color:#FFF1D0;}
+html[data-skin="infinite"] .key:active, html[data-skin="infinite"] .key.pressed{background:rgba(241,199,96,.2); border-color:#F3CC6B;}
+html[data-skin="infinite"] .timer{text-shadow:0 0 10px rgba(241,199,96,.35);}
+html[data-skin="infinite"] .cal-cell.w-sunny{background:linear-gradient(135deg,#2A3C9E,#6A4FC8);}
+html[data-skin="infinite"] .cal-cell.w-partly{background:linear-gradient(135deg,#33408A,#5A5C9E);}
+html[data-skin="infinite"] .cal-cell.w-cloudy{background:linear-gradient(135deg,#3F4466,#5E6286);}
+html[data-skin="infinite"] .cal-cell.w-rain{background:linear-gradient(135deg,#262B4A,#3E4468);}
+html[data-skin="infinite"] .best-pill{white-space:nowrap; padding:6px 9px;}
+html[data-skin="infinite"] .weather{border:1px solid rgba(241,199,96,.45); box-shadow:0 16px 34px -14px rgba(120,90,255,.6);}
+html[data-skin="infinite"] .weather.w-partly{background:linear-gradient(135deg,#33408A,#5A5C9E);}
+html[data-skin="infinite"] .weather.w-cloudy{background:linear-gradient(135deg,#3F4466,#5E6286);}
+html[data-skin="infinite"] .weather.w-rain{background:linear-gradient(135deg,#262B4A,#3E4468);}
+/* résultats */
+html[data-skin="infinite"] .weather.w-sunny{background:var(--cv-inf,#02030a) center/cover; border:1px solid rgba(241,199,96,.6); box-shadow:0 16px 36px -14px rgba(150,110,255,.8), 0 0 26px -8px rgba(241,199,96,.5);}
+html[data-skin="infinite"] .weather.w-sunny .w-score{background:linear-gradient(180deg,#FFF6D8,#F1C760 60%,#FFE9A8); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));}
+html[data-skin="infinite"] .big-cc.good{background:color-mix(in srgb, var(--good) 14%, rgba(18,14,44,.7));}
+html[data-skin="infinite"] .big-cc.bad{background:color-mix(in srgb, var(--bad) 14%, rgba(18,14,44,.7));}
+/* écran d'entrée dans l'univers */
+#infIntro{position:fixed; inset:0; z-index:95; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px 30px calc(28px + env(safe-area-inset-bottom,0px)); background:var(--sky,#03030c) center/cover no-repeat; overflow:hidden; color:#FFF1D0;}
+#infIntro.on{display:flex; animation:introIn .9s ease both;}
+@keyframes introIn{from{opacity:0; transform:scale(1.06);} to{opacity:1; transform:none;}}
+#infIntro .ii-orb{position:relative; width:230px; height:230px; display:flex; align-items:center; justify-content:center;}
+#infIntro .ii-orb svg{position:relative; width:116px; height:116px; filter:drop-shadow(0 0 22px rgba(241,199,96,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.6));}
+#infIntro .ii-orb::before, #infIntro .ii-orb::after{content:''; position:absolute; border-radius:50%; border:1px solid rgba(241,199,96,.55);}
+#infIntro .ii-orb::before{inset:8px; border-style:dashed; animation:spin 40s linear infinite;}
+#infIntro .ii-orb::after{inset:34px; border-color:rgba(241,199,96,.3); animation:spin 26s linear infinite reverse;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#infIntro .ii-t{position:relative; margin-top:18px; font-family:'Cormorant Garamond','Crimson Text',ui-serif,Georgia,serif; font-weight:700; font-size:34px; letter-spacing:.42em; padding-left:.42em; text-transform:uppercase; background:linear-gradient(180deg,#FFF6D8,#F1C760 55%,#FFE9A8); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 2px 8px rgba(0,0,0,.7));}
+#infIntro .ii-s{position:relative; margin-top:10px; font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#F6DFA0;}
+#infIntro .ii-p{position:relative; margin-top:20px; max-width:300px; font-size:14.5px; line-height:1.5; color:#E7DDF7;}
+#infIntro .ii-b{position:relative; margin-top:30px; padding:16px 44px; border-radius:999px; font:inherit; font-size:17px; font-weight:700; color:#2A1A00; background:linear-gradient(180deg,#FFEDB4,#F3CC6B 46%,#C48C1C); box-shadow:0 12px 28px -10px rgba(241,199,96,.75), 0 0 0 1px rgba(255,236,170,.55), inset 0 1px 0 rgba(255,255,255,.75);}
+@media (prefers-reduced-motion: reduce){ #sky .s1,#sky .s2,#sky .sh,#infIntro .s1,#infIntro .s2,#infIntro .ii-orb::before,#infIntro .ii-orb::after{animation:none;} #sky .sh{display:none;} }
+>>>>>>> ../mathsprint.html
 </style>
 </head>
 <body>
@@ -641,6 +710,53 @@ function galaxy(){
   })();
   const DECO='<i class="rim"></i><div class="fr"></div>'+['tl','tr','bl','br'].map(c=>'<div class="co '+c+'"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M1 14 V5 Q1 1 5 1 H14"/><path d="M4.4 4.4 l2.2 2.2 l-2.2 2.2 l-2.2 -2.2z" fill="currentColor" stroke="none"/></svg></div>').join('')+'<div class="eng"></div>';
   $('heroCard').insertAdjacentHTML('afterbegin',DECO);
+
+  // ===== Habillage Infinite : ciel étoilé, nébuleuses, écran d'entrée =====
+  (function skinArt(){
+    try{
+      let rs=4242; const rnd=()=>{ rs=(rs*16807)%2147483647; return rs/2147483647; };
+      const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+      const root=document.documentElement.style, put=(n,u)=>root.setProperty(n,'url('+u+')');
+      { const w=540,h=1080,c=cv(w,h),x=c.getContext('2d');
+        let g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'#04041a'); g.addColorStop(.5,'#060520'); g.addColorStop(1,'#0b0524'); x.fillStyle=g; x.fillRect(0,0,w,h);
+        const cloud=(px,py,r,col,al)=>{ const gg=x.createRadialGradient(px,py,0,px,py,r); gg.addColorStop(0,'rgba('+col+','+al+')'); gg.addColorStop(1,'rgba('+col+',0)'); x.fillStyle=gg; x.fillRect(px-r,py-r,2*r,2*r); };
+        const cols=['90,60,200','50,80,210','150,50,170','40,120,190','200,90,120'];
+        for(let i=0;i<24;i++) cloud(rnd()*w,rnd()*h,90+rnd()*190,cols[i%5],.09+rnd()*.12);
+        cloud(w*.08,h*.98,380,'70,90,230',.32); cloud(w*.96,h*.02,320,'170,70,200',.22);
+        // Andromède discrète en haut à droite
+        x.save(); x.translate(w*.84,h*.16); x.rotate(-.5); x.scale(1,.34); const R=w*.62;
+        g=x.createRadialGradient(0,0,0,0,0,R); g.addColorStop(0,'rgba(255,246,222,.95)'); g.addColorStop(.1,'rgba(255,224,176,.7)'); g.addColorStop(.3,'rgba(210,160,170,.34)'); g.addColorStop(.6,'rgba(120,110,210,.22)'); g.addColorStop(1,'rgba(30,40,120,0)');
+        x.fillStyle=g; x.beginPath(); x.arc(0,0,R,0,7); x.fill();
+        for(let k=0;k<2;k++){ x.save(); x.rotate(k*Math.PI); x.beginPath(); for(let t=.3;t<4.8;t+=.04){ const r=14+t*R*.17,a=t*1.15+.2; x.lineTo(Math.cos(a)*r,Math.sin(a)*r); } x.lineWidth=R*.024; x.strokeStyle='rgba(70,30,30,.35)'; x.stroke(); x.restore(); }
+        x.restore();
+        const cc=['#ffffff','#ffe9c4','#ffc58a','#bcd4ff'];
+        for(let i=0;i<520;i++){ const px=rnd()*w,py=rnd()*h,r=rnd()<.05?1.5:rnd()*.9+.2; x.globalAlpha=.25+rnd()*.6; x.fillStyle=cc[Math.floor(rnd()*4)]; x.beginPath(); x.arc(px,py,r,0,7); x.fill(); }
+        put('--sky',c.toDataURL('image/jpeg',.86)); }
+      const tile=(sz,n,seedAdd)=>{ rs+=seedAdd; const c=cv(sz,sz),x=c.getContext('2d'); const cc=['#ffffff','#ffe9c4','#ffd2a0','#cfe0ff'];
+        for(let i=0;i<n;i++){ const px=rnd()*sz,py=rnd()*sz,big=rnd()<.045,r=big?1.5:rnd()*.8+.3; x.globalAlpha=.55+rnd()*.45; x.fillStyle=cc[Math.floor(rnd()*4)];
+          if(big){ const gg=x.createRadialGradient(px,py,0,px,py,5); gg.addColorStop(0,'rgba(255,244,214,.8)'); gg.addColorStop(1,'rgba(255,244,214,0)'); x.fillStyle=gg; x.fillRect(px-5,py-5,10,10); x.fillStyle='#fff'; }
+          x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+          if(big){ x.strokeStyle='rgba(255,246,220,.75)'; x.lineWidth=.8; x.beginPath(); x.moveTo(px-4,py); x.lineTo(px+4,py); x.moveTo(px,py-4); x.lineTo(px,py+4); x.stroke(); } }
+        return c.toDataURL(); };
+      put('--stars1',tile(360,34,0)); put('--stars2',tile(300,26,91));
+    }catch(e){}
+  })();
+  document.body.insertAdjacentHTML('afterbegin','<div id="sky"><i class="s1"></i><i class="s2"></i><i class="sh"></i></div>');
+  function applySkin(tr){
+    const on=!!tr && tr.key==='infinite';
+    document.documentElement.setAttribute('data-skin', on?'infinite':'');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ if(!m.dataset.o) m.dataset.o=m.content; m.content = on ? '#03030c' : m.dataset.o; });
+    if(on && !data.infSeen){ data.infSeen=1; save(data); setTimeout(showIntro,450); }
+  }
+  function showIntro(){
+    let el=$('infIntro');
+    if(!el){
+      document.body.insertAdjacentHTML('beforeend','<div id="infIntro" role="dialog" aria-modal="true" aria-label="Univers Infinite"><i class="sl s1"></i><i class="sl s2"></i><div class="ii-orb">'+badgeSVG('infinite','i')+'</div><div class="ii-t">Infinite</div><div class="ii-s">30 jours de beau temps d\u2019affilée</div><div class="ii-p">Tu entres dans l\u2019infini. L\u2019application a changé d\u2019univers : elle gardera cet habit tant que ta série tiendra.</div><button class="ii-b" id="infGo">Entrer</button></div>');
+      el=$('infIntro'); $('infGo').onclick=()=>el.classList.remove('on');
+    }
+    el.classList.add('on');
+  }
+
   let duration=60, level=1, mode=(data.mode==='inv'?'inv':'cls');
 
   // Retour haptique : vibration (Android) ou « interrupteur » invisible qui déclenche le Taptic Engine (iPhone, iOS 17.4+).
@@ -763,6 +879,7 @@ function galaxy(){
     setTierClass($('heroCard'), tr);
     $('heroTitle').textContent = tr ? tr.name : 'Série en cours';
     $('heroBadge').innerHTML = tr ? badgeSVG(tr.key,'h') : '';
+    applySkin(tr);
   }
   $('heroCard').onclick=()=>openStats();
   refreshHome();
