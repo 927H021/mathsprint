@@ -443,6 +443,39 @@ html[data-skin="infinite"] .big-cc.bad{background:color-mix(in srgb, var(--bad) 
 #infIntro .ii-p{position:relative; margin-top:20px; max-width:300px; font-size:14.5px; line-height:1.5; color:#E7DDF7;}
 #infIntro .ii-b{position:relative; margin-top:30px; padding:16px 44px; border-radius:999px; font:inherit; font-size:17px; font-weight:700; color:#2A1A00; background:linear-gradient(180deg,#FFEDB4,#F3CC6B 46%,#C48C1C); box-shadow:0 12px 28px -10px rgba(241,199,96,.75), 0 0 0 1px rgba(255,236,170,.55), inset 0 1px 0 rgba(255,255,255,.75);}
 @media (prefers-reduced-motion: reduce){ #sky .s1,#sky .s2,#sky .sh,#infIntro .s1,#infIntro .s2,#infIntro .ii-orb::before,#infIntro .ii-orb::after{animation:none;} #sky .sh{display:none;} }
+
+/* ===== Paliers Éternel (60 j) et Légende (100 j) ===== */
+.hero-card.is-eternel > .eng, .gold-card.is-eternel > .eng, .hero-card.is-legende > .eng, .gold-card.is-legende > .eng{display:none !important;}
+.hero-card.is-eternel, .gold-card.is-eternel{--rim:linear-gradient(135deg,#FFFFFF 0%,#7FD8C0 24%,#F2FFFB 48%,#5BA8D8 72%,#E9FFF8 100%); --hl:rgba(190,255,235,.6); --sh:.3; --t1:#FFFFFF; --t2:#A8F5DC; --t3:#E6FFF6; --ds:rgba(0,10,20,.8); --dl:rgba(0,0,0,0); --rail:rgba(190,255,235,.25); --sock:rgba(0,10,18,.65); --sock2:rgba(150,240,210,.5); --bead:radial-gradient(circle at 34% 26%,#F4FFFB,#7FE8C4 52%,#2C9C86); --wk:#CFF7E8; --fg:#DDFBF0; --track:rgba(200,255,235,.2); --bar:linear-gradient(90deg,#35C8FF,#3DF2B0,#B59BFF); color:#DDFBF0; background:var(--cv-eter,#02060f) center/cover; box-shadow:0 16px 38px -12px rgba(60,240,180,.7);}
+.hero-card.is-legende, .gold-card.is-legende{--rim:linear-gradient(135deg,#FFE9DA 0%,#C9683A 25%,#FFC9A0 48%,#7E2A14 72%,#FFD9BC 100%); --hl:rgba(255,190,150,.65); --sh:.26; --t1:#FFFFFF; --t2:#FFC98F; --t3:#FFE9D2; --ds:rgba(30,0,0,.8); --dl:rgba(0,0,0,0); --rail:rgba(255,190,140,.28); --sock:rgba(20,2,2,.7); --sock2:rgba(255,170,110,.5); --bead:radial-gradient(circle at 34% 26%,#FFFFFF,#FFC27A 48%,#C2410C); --wk:#FFD9BC; --fg:#FFE6D2; --track:rgba(255,220,190,.2); --bar:linear-gradient(90deg,#C2410C,#FFB259,#FFF1D6); color:#FFE6D2; background:var(--cv-leg,#07020a) center/cover; box-shadow:0 16px 38px -12px rgba(255,110,50,.7);}
+.cal-cell.gold.tier-eternel{box-shadow:0 0 0 2px #7FE8C4, 0 0 9px rgba(80,240,190,.9);} .cal-cell.gold.tier-eternel::after{color:#E6FFF6; text-shadow:0 0 4px rgba(80,240,190,.9);}
+.cal-cell.gold.tier-legende{box-shadow:0 0 0 2px #FFB259, 0 0 9px rgba(255,120,50,.9);} .cal-cell.gold.tier-legende::after{color:#FFE2B8; text-shadow:0 0 4px rgba(255,120,50,.9);}
+@keyframes aur{from{opacity:.5;} to{opacity:1;}}
+html[data-tier="eternel"] #sky::after{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 42% at 50% 0%,rgba(60,240,180,.34),rgba(80,160,255,.14) 52%,transparent 76%); animation:aur 9s ease-in-out infinite alternate;}
+html[data-tier="legende"] #sky::after{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 46% at 50% 100%,rgba(255,100,50,.32),rgba(190,40,60,.14) 52%,transparent 76%); animation:aur 9s ease-in-out infinite alternate;}
+#infIntro[data-k="eternel"] .ii-t{background:linear-gradient(180deg,#FFFFFF,#A8F5DC 55%,#E6FFF6); -webkit-background-clip:text; background-clip:text;}
+#infIntro[data-k="eternel"] .ii-s{color:#B6F5E0;} #infIntro[data-k="eternel"] .ii-orb::before, #infIntro[data-k="eternel"] .ii-orb::after{border-color:rgba(150,240,210,.5);}
+#infIntro[data-k="eternel"] .ii-orb svg{filter:drop-shadow(0 0 22px rgba(80,240,190,.75)) drop-shadow(0 6px 10px rgba(0,0,0,.6));}
+#infIntro[data-k="eternel"] .ii-b{background:linear-gradient(180deg,#F4FFFB,#8FF0CC 50%,#2C9C86); color:#032018; box-shadow:0 12px 28px -10px rgba(80,240,190,.7), 0 0 0 1px rgba(200,255,235,.55), inset 0 1px 0 rgba(255,255,255,.75);}
+#infIntro[data-k="legende"] .ii-t{background:linear-gradient(180deg,#FFFFFF,#FFC98F 55%,#FFE9D2); -webkit-background-clip:text; background-clip:text;}
+#infIntro[data-k="legende"] .ii-s{color:#FFD2AE;} #infIntro[data-k="legende"] .ii-orb::before, #infIntro[data-k="legende"] .ii-orb::after{border-color:rgba(255,170,110,.5);}
+#infIntro[data-k="legende"] .ii-orb svg{filter:drop-shadow(0 0 24px rgba(255,110,50,.8)) drop-shadow(0 6px 10px rgba(0,0,0,.6));}
+#infIntro[data-k="legende"] .ii-b{background:linear-gradient(180deg,#FFF1D6,#FFB259 50%,#C2410C); color:#2A0A00; box-shadow:0 12px 28px -10px rgba(255,120,50,.75), 0 0 0 1px rgba(255,210,170,.55), inset 0 1px 0 rgba(255,255,255,.75);}
+.hero-card.is-eternel .hc-title::after, .gold-card.is-eternel .g-t::after{content:'נצח'; display:inline-block; direction:rtl; unicode-bidi:isolate; margin-left:.9em; letter-spacing:.08em; font-size:.95em; font-weight:600; font-family:'Frank Ruhl Libre','Noto Serif Hebrew','Times New Roman',ui-serif,serif;}
+#infIntro[data-k="eternel"] .ii-t::after{content:'נצח'; display:block; direction:rtl; unicode-bidi:isolate; margin-top:6px; padding-right:.42em; letter-spacing:.1em; font-size:.8em; font-weight:600; text-transform:none; font-family:'Frank Ruhl Libre','Noto Serif Hebrew','Times New Roman',ui-serif,serif;}
+/* ===== Constellation ===== */
+.const-card{position:relative; border-radius:22px; padding:16px 16px 14px; margin:4px 0 12px; overflow:hidden; isolation:isolate; color:#FFF1D0; background:var(--stars2,none) 0 0/260px 260px, linear-gradient(160deg,#0B0C24,#17123A 60%,#1C1244); border:1px solid rgba(241,199,96,.4); box-shadow:0 14px 30px -18px rgba(80,60,200,.8);}
+.const-card .ct{font-family:'Cormorant Garamond','Crimson Text',ui-serif,Georgia,serif; font-weight:700; font-size:16px; letter-spacing:.2em; text-transform:uppercase; color:#FFF1D0;}
+.const-card .cs{font-size:11.5px; color:#B4A8D8; margin-top:3px; line-height:1.35;}
+.const-card svg{display:block; width:100%; height:auto; margin-top:6px; touch-action:manipulation;}
+.const-card .cstar{cursor:pointer;}
+.const-card .cinfo{min-height:34px; margin-top:4px; font-size:12.5px; line-height:1.35; color:#E7DDF7;}
+.const-card .cinfo b{color:#F3CC6B;}
+.const-card .cnt{position:absolute; top:15px; right:16px; font-size:12px; font-weight:700; color:#F3CC6B; background:rgba(241,199,96,.12); border:1px solid rgba(241,199,96,.35); padding:3px 9px; border-radius:20px;}
+.const-card.done{box-shadow:0 0 0 1px rgba(255,226,150,.7), 0 14px 34px -12px rgba(241,199,96,.7);}
+@keyframes tw{0%,100%{opacity:1;} 50%{opacity:.6;}}
+.const-card .lit{animation:tw 3.4s ease-in-out infinite;}
+@media (prefers-reduced-motion: reduce){ .const-card .lit{animation:none;} html[data-tier] #sky::after{animation:none;} }
 </style>
 </head>
 <body>
@@ -571,6 +604,7 @@ html[data-skin="infinite"] .big-cc.bad{background:color-mix(in srgb, var(--bad) 
     <div class="back" id="statsBack">‹ Retour</div>
     <h2>Statistiques</h2>
     <div class="gold-card" id="goldCard"></div>
+    <div class="const-card" id="constCard"></div>
     <div class="month-nav">
       <button class="mnav" id="monthPrev" aria-label="Mois précédent">‹</button>
       <div class="month-title" id="monthTitle"></div>
@@ -623,7 +657,9 @@ html[data-skin="infinite"] .big-cc.bad{background:color-mix(in srgb, var(--bad) 
     {min:7,  key:'gold',     name:'Gold',     sym:'★'},
     {min:14, key:'platinum', name:'Platinum', sym:'✦'},
     {min:21, key:'diamant',  name:'Diamant',  sym:'◆'},
-    {min:30, key:'infinite', name:'Infinite', sym:'∞'}
+    {min:30, key:'infinite', name:'Infinite', sym:'∞'},
+    {min:60, key:'legende',  name:'Légende',  sym:'✹'},
+    {min:100,key:'eternel',  name:'Netzach',  sym:'❋'}
   ];
 
   // Textures des statuts (générées au lancement, sans fichier image)
@@ -711,6 +747,50 @@ function galaxy(){
       put('--cv-dia',diamond()); put('--cv-inf',galaxy());
     }catch(e){}
   })();
+
+  // Éternel (aurore) et Légende (supernova) : fonds des cartes
+  (function tierArt2(){
+    try{
+      let rs=991; const rnd=()=>{ rs=(rs*16807)%2147483647; return rs/2147483647; };
+      const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+      const root=document.documentElement.style, put=(n,u)=>root.setProperty(n,'url('+u+')');
+      const w=720,h=380;
+      { const c=cv(w,h),x=c.getContext('2d');
+        let g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'#010512'); g.addColorStop(.6,'#03101b'); g.addColorStop(1,'#04161a'); x.fillStyle=g; x.fillRect(0,0,w,h);
+        for(let i=0;i<260;i++){ x.globalAlpha=.3+rnd()*.7; x.fillStyle=rnd()<.2?'#cfe6ff':'#ffffff'; x.beginPath(); x.arc(rnd()*w,rnd()*h*.8,rnd()*1.1+.25,0,7); x.fill(); }
+        x.globalAlpha=1; x.globalCompositeOperation='lighter';
+        const cols=[[61,242,176],[53,200,255],[155,107,255]];
+        for(let b=0;b<4;b++){
+          const base=h*(.34+b*.07), amp=18+b*6, ph=b*1.3, f=.006+b*.0017;
+          for(let px=0;px<w;px+=2){
+            const t=px/w, wob=Math.sin(px*f+ph)*amp+Math.sin(px*f*2.7+ph*2)*amp*.4, top=base+wob;
+            const k=t<.5?[cols[0],cols[1],t*2]:[cols[1],cols[2],(t-.5)*2]; const cc=k[0].map((v,i)=>Math.round(v+(k[1][i]-v)*k[2]));
+            const len=70+Math.sin(px*.021+b)*28+rnd()*10; const inten=.08+.85*Math.pow(Math.max(0,(t-.15)),1.2)*(.55+.45*Math.sin(px*.013+b*2));
+            const gg=x.createLinearGradient(0,top-len,0,top+22); gg.addColorStop(0,'rgba('+cc+',0)'); gg.addColorStop(.7,'rgba('+cc+','+inten+')'); gg.addColorStop(1,'rgba('+cc+',0)');
+            x.fillStyle=gg; x.fillRect(px,top-len,2,len+22);
+          } }
+        x.globalCompositeOperation='source-over';
+        x.fillStyle='#010609'; x.beginPath(); x.moveTo(0,h); let y0=h-36; x.lineTo(0,y0); for(let px=0;px<=w;px+=12){ y0=h-30-Math.abs(Math.sin(px*.011)*26+Math.sin(px*.037)*12)-rnd()*5; x.lineTo(px,y0);} x.lineTo(w,h); x.closePath(); x.fill();
+        g=x.createLinearGradient(0,0,w*.72,0); g.addColorStop(0,'rgba(1,5,14,.82)'); g.addColorStop(.7,'rgba(1,5,14,.32)'); g.addColorStop(1,'rgba(1,5,14,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+        put('--cv-eter',c.toDataURL('image/jpeg',.9)); }
+      { const c=cv(w,h),x=c.getContext('2d'),cx=w*.8,cy=h*.46;
+        x.fillStyle='#07020a'; x.fillRect(0,0,w,h);
+        let g=x.createRadialGradient(cx,cy,0,cx,cy,w*.62); g.addColorStop(0,'rgba(255,255,240,1)'); g.addColorStop(.06,'rgba(255,236,190,.95)'); g.addColorStop(.16,'rgba(255,170,90,.7)'); g.addColorStop(.34,'rgba(210,70,50,.42)'); g.addColorStop(.6,'rgba(110,20,60,.22)'); g.addColorStop(1,'rgba(20,4,20,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+        x.save(); x.translate(cx,cy); x.scale(1,.8);
+        for(const [r,al,lw] of [[70,.55,1.6],[112,.4,1.3],[160,.28,1.1],[220,.18,1]]){ x.beginPath(); x.arc(0,0,r,0,7); x.strokeStyle='rgba(255,196,130,'+al+')'; x.lineWidth=lw; x.stroke(); }
+        for(let i=0;i<150;i++){ const a=rnd()*6.283,r=40+rnd()*210; x.strokeStyle='rgba(255,'+(120+Math.round(rnd()*90))+',80,'+(.08+rnd()*.2)+')'; x.lineWidth=.8; x.beginPath(); x.moveTo(Math.cos(a)*r,Math.sin(a)*r); x.lineTo(Math.cos(a+.05)*(r+14+rnd()*24),Math.sin(a+.05)*(r+14+rnd()*24)); x.stroke(); }
+        x.restore();
+        x.globalCompositeOperation='lighter';
+        for(const [ang,len,al] of [[0,300,.9],[Math.PI/2,200,.8],[Math.PI/4,150,.35],[-Math.PI/4,150,.35]]){ x.save(); x.translate(cx,cy); x.rotate(ang); const gg=x.createLinearGradient(-len,0,len,0); gg.addColorStop(0,'rgba(255,230,190,0)'); gg.addColorStop(.5,'rgba(255,250,235,'+al+')'); gg.addColorStop(1,'rgba(255,230,190,0)'); x.fillStyle=gg; x.beginPath(); x.moveTo(-len,0); x.quadraticCurveTo(0,-2.4,len,0); x.quadraticCurveTo(0,2.4,-len,0); x.fill(); x.restore(); }
+        x.globalCompositeOperation='source-over';
+        g=x.createRadialGradient(cx,cy,0,cx,cy,26); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.5,'rgba(255,246,220,.85)'); g.addColorStop(1,'rgba(255,230,180,0)'); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,26,0,7); x.fill();
+        for(let i=0;i<70;i++){ const px=rnd()*w,py=rnd()*h; x.globalAlpha=.4+rnd()*.6; x.fillStyle=rnd()<.5?'#ffb86b':'#ffe9c4'; x.beginPath(); x.arc(px,py,rnd()*1.4+.3,0,7); x.fill(); }
+        for(let i=0;i<220;i++){ x.globalAlpha=.25+rnd()*.6; x.fillStyle='#ffffff'; x.beginPath(); x.arc(rnd()*w,rnd()*h,rnd()*.9+.25,0,7); x.fill(); }
+        x.globalAlpha=1;
+        g=x.createLinearGradient(0,0,w*.7,0); g.addColorStop(0,'rgba(7,2,10,.86)'); g.addColorStop(.7,'rgba(7,2,10,.34)'); g.addColorStop(1,'rgba(7,2,10,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+        put('--cv-leg',c.toDataURL('image/jpeg',.9)); }
+    }catch(e){}
+  })();
   const DECO='<i class="rim"></i><div class="fr"></div>'+['tl','tr','bl','br'].map(c=>'<div class="co '+c+'"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M1 14 V5 Q1 1 5 1 H14"/><path d="M4.4 4.4 l2.2 2.2 l-2.2 2.2 l-2.2 -2.2z" fill="currentColor" stroke="none"/></svg></div>').join('')+'<div class="eng"></div>';
   $('heroCard').insertAdjacentHTML('afterbegin',DECO);
 
@@ -746,18 +826,25 @@ function galaxy(){
   })();
   document.body.insertAdjacentHTML('afterbegin','<div id="sky"><i class="s1"></i><i class="s2"></i><i class="sh"></i></div>');
   function applySkin(tr){
-    const on=!!tr && tr.key==='infinite';
+    const idx=tr?TIERS.indexOf(tr):-1, on=idx>=TIERS.findIndex(x=>x.key==='infinite');
     document.documentElement.setAttribute('data-skin', on?'infinite':'');
+    document.documentElement.setAttribute('data-tier', on?tr.key:'');
     document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ if(!m.dataset.o) m.dataset.o=m.content; m.content = on ? '#03030c' : m.dataset.o; });
-    if(on && !data.infSeen){ data.infSeen=1; save(data); setTimeout(showIntro,450); }
-  }
-  function showIntro(){
-    let el=$('infIntro');
-    if(!el){
-      document.body.insertAdjacentHTML('beforeend','<div id="infIntro" role="dialog" aria-modal="true" aria-label="Univers Infinite"><i class="sl s1"></i><i class="sl s2"></i><div class="ii-orb">'+badgeSVG('infinite','i')+'</div><div class="ii-t">Infinite</div><div class="ii-s">30 jours de beau temps d\u2019affilée</div><div class="ii-p">Tu entres dans l\u2019infini. L\u2019application a changé d\u2019univers : elle gardera cet habit tant que ta série tiendra.</div><button class="ii-b" id="infGo">Entrer</button></div>');
-      el=$('infIntro'); $('infGo').onclick=()=>el.classList.remove('on');
+    if(on){
+      const seen=(data.tierSeen=data.tierSeen||{}); if(data.infSeen) seen.infinite=1;
+      if(!seen[tr.key]){ seen[tr.key]=1; save(data); setTimeout(()=>showIntro(tr.key),450); }
     }
-    el.classList.add('on');
+  }
+  const INTRO={
+    infinite:['Infinite','30 jours de beau temps d\u2019affilée','Tu entres dans l\u2019infini. L\u2019application a changé d\u2019univers : elle gardera cet habit tant que ta série tiendra.'],
+    eternel:['Netzach','100 jours de beau temps d\u2019affilée','Netzach, l\u2019éternité : une aurore s\u2019est levée sur ton ciel. Très peu de joueurs vont aussi loin, continue de la faire briller.'],
+    legende:['Légende','60 jours de beau temps d\u2019affilée','Tu rejoins les étoiles les plus brillantes du ciel. Ta série est devenue une légende.']
+  };
+  function showIntro(k){
+    k=k||'infinite'; const T=INTRO[k]||INTRO.infinite;
+    const old=$('infIntro'); if(old) old.remove();
+    document.body.insertAdjacentHTML('beforeend','<div id="infIntro" data-k="'+k+'" role="dialog" aria-modal="true" aria-label="Univers '+T[0]+'"><i class="sl s1"></i><i class="sl s2"></i><div class="ii-orb">'+badgeSVG(k,'i')+'</div><div class="ii-t">'+T[0]+'</div><div class="ii-s">'+T[1]+'</div><div class="ii-p">'+T[2]+'</div><button class="ii-b" id="infGo">Entrer</button></div>');
+    const el=$('infIntro'); $('infGo').onclick=()=>el.classList.remove('on'); el.classList.add('on');
   }
 
   let duration=60, level=1, mode=(data.mode==='inv'?'inv':'cls');
@@ -973,7 +1060,7 @@ function galaxy(){
   function startDrill(){
     drillInv = (mode==='inv' && !challengeMode);
     score=0; correctCount=0; wrongCount=0; combo=0; diff=level===1?20:level===2?35:level===3?50:65; times=[]; mistakes=[]; attempts=[]; corrects=[]; qTries=0; qid=0; answerBuf=''; recentKeys=[];
-    runDur=duration; timeLeft=duration;
+    runDur=duration; timeLeft=duration; litBefore=litSet();
     $('timerEl').textContent=timeLeft; $('timerEl').classList.remove('warn');
     $('scoreEl').textContent='0'; $('comboEl').classList.remove('show');
     runCountdown();
@@ -1208,6 +1295,7 @@ function galaxy(){
     paintResults(data.lastRun);
     refreshHome();
     show('results');
+    { const nl=[...litSet()].filter(t=>!litBefore.has(t)); if(nl.length) setTimeout(()=>toast('✦ Nouvelle étoile dans ta constellation : table de '+nl.join(' et ')+' !'),900); }
   }
 
   function paintResults(r){
@@ -1443,7 +1531,9 @@ function galaxy(){
   const bDia=`<defs>${TG('a2','#FFFFFF','#DCE9F8','#8FA9CD')}${TG('a2r','#FFFFFF','#7B97C4','#EAF1FB')}</defs><circle cx="24" cy="24" r="22.5" fill="url(#a2r)"/><circle cx="24" cy="24" r="19.8" fill="#F4F8FE" stroke="#6F8BB8" stroke-width=".8"/><g transform="translate(24 25) scale(.62) translate(-24 -26)"><polygon points="13,9 35,9 44,19 24,44 4,19" fill="url(#a2)" stroke="#5F7BA6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="13,9 24,19 35,9" fill="#fff"/><polygon points="4,19 24,19 13,9" fill="#EEF5FD"/><polygon points="44,19 24,19 35,9" fill="#C8DAEF"/><polygon points="4,19 24,19 24,44" fill="#B0C6E4" opacity=".85"/><polygon points="44,19 24,19 24,44" fill="#7F9BC4" opacity=".8"/><path d="M13 9 L24 19 L35 9 M4 19 H44 M24 19 V44 M14 19 L24 44 M34 19 L24 44" fill="none" stroke="#5F7BA6" stroke-width=".8" opacity=".7"/></g>`;
   const bInf=`<defs><radialGradient id="a3"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".25" stop-color="#FFD9A0"/><stop offset=".6" stop-color="#8E6BD8" stop-opacity=".7"/><stop offset="1" stop-color="#2A1A66" stop-opacity="0"/></radialGradient>${TG('a3b','#FFF2C2','#F0B93A','#A86F00')}${TG('a3r','#FFF0B8','#A8741A','#FFD974')}</defs><circle cx="24" cy="24" r="22.5" fill="url(#a3r)"/><circle cx="24" cy="24" r="19.8" fill="#05030F" stroke="#7A5200" stroke-width=".8"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="url(#a3b)" stroke-width=".7" stroke-dasharray="1 1.6"/><g transform="rotate(-28 24 24)"><ellipse cx="24" cy="24" rx="16" ry="6.4" fill="url(#a3)"/><ellipse cx="24" cy="24" rx="6.5" ry="2.4" fill="#FFF8E0" opacity=".95"/></g><circle cx="12" cy="15" r=".9" fill="#fff"/><circle cx="35" cy="34" r="1" fill="#fff"/><circle cx="15" cy="35" r=".7" fill="#fff"/>`;
   
-  return {gold:bGold,platinum:bPlat,diamant:bDia,infinite:bInf};
+  const bEter=`<defs>${TG('e0r','#FFFFFF','#8FD9C4','#E9FFF8')}<linearGradient id="e1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3DF2B0"/><stop offset=".55" stop-color="#35C8FF"/><stop offset="1" stop-color="#B59BFF"/></linearGradient></defs><circle cx="24" cy="24" r="22.5" fill="url(#e0r)"/><circle cx="24" cy="24" r="19.8" fill="#04141C" stroke="#6FD3BC" stroke-width=".8"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#CFF7E8" stroke-width=".7" stroke-dasharray="1 1.6" opacity=".9"/><path d="M9.5 29 C14 19 18 33 24 23 S34 15 38.5 24" fill="none" stroke="url(#e1)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 34 C16 26 20 38 26 29 S34 24 37 29" fill="none" stroke="url(#e1)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M12 21 C17 13 22 24 28 15 S34 12 36 16" fill="none" stroke="url(#e1)" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><circle cx="15" cy="13" r=".9" fill="#fff"/><circle cx="34" cy="38" r=".8" fill="#fff"/><circle cx="37" cy="12" r=".7" fill="#fff"/>`;
+  const bLeg=`<defs>${TG('l0r','#FFE3D0','#C46A3A','#FFD2B0')}<radialGradient id="l1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFE0A8"/><stop offset=".7" stop-color="#FF8A3C" stop-opacity=".7"/><stop offset="1" stop-color="#C2410C" stop-opacity="0"/></radialGradient></defs><circle cx="24" cy="24" r="22.5" fill="url(#l0r)"/><circle cx="24" cy="24" r="19.8" fill="#16050A" stroke="#8A3A1E" stroke-width=".8"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#FFC9A0" stroke-width=".7" stroke-dasharray="1 1.6" opacity=".9"/><circle cx="24" cy="24" r="12" fill="url(#l1)"/><path d="M24 6.5 L25.7 22.3 L41.5 24 L25.7 25.7 L24 41.5 L22.3 25.7 L6.5 24 L22.3 22.3 Z" fill="#FFF3DC" stroke="#FFB259" stroke-width=".7" stroke-linejoin="round"/><path d="M13 13 L22.6 22.6 M35 13 L25.4 22.6 M13 35 L22.6 25.4 M35 35 L25.4 25.4" stroke="#FFD9A8" stroke-width=".8" stroke-linecap="round" opacity=".8"/><circle cx="24" cy="24" r="2.4" fill="#fff"/>`;
+  return {gold:bGold,platinum:bPlat,diamant:bDia,infinite:bInf,eternel:bEter,legende:bLeg};
   }
   function badgeSVG(k,u){
     if(!_med) _med=medalSet(); const s=_med[k]; if(!s) return '';
@@ -1566,9 +1656,45 @@ function galaxy(){
   $('monthPrev').onclick=()=>{ viewM--; if(viewM<0){viewM=11; viewY--;} renderMonth(); };
   $('monthNext').onclick=()=>{ viewM++; if(viewM>11){viewM=0; viewY++;} renderMonth(); };
 
+
+  // ===== Constellation du Calculateur : une étoile par table (2 à 9) =====
+  const STAR_T=[2,3,4,5,6,7,8,9], LIT_MIN=7;
+  const STAR_XY={2:[34,132],3:[82,84],4:[136,108],5:[170,50],6:[216,92],7:[262,54],8:[288,126],9:[206,152]};
+  const STAR_LINES=[[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,6],[4,9]];
+  function pairMastered(a,b){ const ok=k=>{ const h=(data.qStats||{})[k]; return !!(h && h.length>=3 && h.slice(-3).every(r=>r[1]===1 && r[0]<2)); }; return ok(a+'x'+b)||ok(b+'x'+a); }
+  function tableProg(T){ let m=0; for(let k=2;k<=9;k++) if(pairMastered(T,k)) m++; return m; }
+  function litSet(){ return new Set(STAR_T.filter(T=>tableProg(T)>=LIT_MIN)); }
+  let litBefore=litSet(), constSel=null;
+  function renderConst(){
+    const el=$('constCard'); if(!el) return;
+    const lit=litSet(), n=lit.size, done=n===STAR_T.length;
+    el.classList.toggle('done',done);
+    let svg='<svg viewBox="0 34 320 146" role="img" aria-label="Constellation du Calculateur">';
+    STAR_LINES.forEach(l=>{ const a=STAR_XY[l[0]],b=STAR_XY[l[1]], on=lit.has(l[0])&&lit.has(l[1]); svg+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(on?'#F3CC6B':'rgba(180,168,216,.28)')+'" stroke-width="'+(on?1.6:1)+'"'+(on?'':' stroke-dasharray="2 4"')+'/>'; });
+    STAR_T.forEach(T=>{
+      const p=STAR_XY[T], pr=tableProg(T), on=lit.has(T), f=pr/8, R=11, C=2*Math.PI*R;
+      svg+='<g class="cstar" data-t="'+T+'">';
+      svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" fill="transparent"/>';
+      if(on){
+        svg+='<circle class="lit" cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="rgba(243,204,107,.16)"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+R+'" fill="none" stroke="rgba(243,204,107,.55)" stroke-width="1"/>';
+        svg+='<path class="lit" d="M'+p[0]+' '+(p[1]-9)+' L'+(p[0]+2.4)+' '+(p[1]-2.4)+' L'+(p[0]+9)+' '+p[1]+' L'+(p[0]+2.4)+' '+(p[1]+2.4)+' L'+p[0]+' '+(p[1]+9)+' L'+(p[0]-2.4)+' '+(p[1]+2.4)+' L'+(p[0]-9)+' '+p[1]+' L'+(p[0]-2.4)+' '+(p[1]-2.4)+' Z" fill="#FFF3C8" stroke="#F3CC6B" stroke-width=".8" stroke-linejoin="round"/>';
+      }else{
+        svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+R+'" fill="none" stroke="rgba(180,168,216,.25)" stroke-width="1.6"/>';
+        if(f>0) svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+R+'" fill="none" stroke="#F3CC6B" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+p[0]+' '+p[1]+')"/>';
+        svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="#CFC4EA" opacity="'+(.45+.4*f).toFixed(2)+'"/>';
+      }
+      svg+='<text x="'+p[0]+'" y="'+(p[1]+27)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+(on?'#F3CC6B':'#A99BCB')+'" font-family="Inter,system-ui,sans-serif">×'+T+'</text></g>';
+    });
+    svg+='</svg>';
+    let info;
+    if(constSel){ const pr=tableProg(constSel); info = lit.has(constSel) ? '<b>Table de '+constSel+'</b> · étoile allumée ('+pr+'/8 calculs maîtrisés).' : '<b>Table de '+constSel+'</b> · '+pr+'/8 calculs maîtrisés. Il en faut '+LIT_MIN+' pour allumer l\u2019étoile.'; }
+    else info = done ? '<b>Constellation complète !</b> Tu maîtrises toutes les tables de 2 à 9.' : 'Touche une étoile pour voir où tu en es.';
+    el.innerHTML='<div class="ct">Le Calculateur</div><span class="cnt">'+n+' / 8</span><div class="cs">Maîtrise une table pour allumer son étoile : '+LIT_MIN+' calculs sur 8 réussis 3 fois d\u2019affilée, sans erreur et en moins de 2 s.</div>'+svg+'<div class="cinfo">'+info+'</div>';
+    el.querySelectorAll('.cstar').forEach(g=>{ g.onclick=()=>{ constSel=+g.dataset.t; renderConst(); }; });
+  }
   function openStats(){
     const n=new Date(); viewY=n.getFullYear(); viewM=n.getMonth();
-    renderGold(); renderMonth();
+    renderGold(); renderConst(); renderMonth();
     const total=data.sessions.length;
     const mins=Math.round(data.sessions.reduce((a,s)=>a+s.dur,0)/60);
     const avgAcc=total? Math.round(data.sessions.reduce((a,s)=>a+s.acc,0)/total):0;
@@ -1592,7 +1718,7 @@ function galaxy(){
   ];
   const STATS_TOUR=[
     {sel:'#cal', t:'<b>Touche un jour</b>Tu vois alors son record, le nombre de séances, les erreurs et la précision. Chaque case montre la météo de la journée.'},
-    {sel:'#goldCard', t:'<b>Statuts de série</b>Beau temps d\u2019affilée : Gold à 7 jours, Platinum à 14, Diamant à 21 et Infinite à 30.'},
+    {sel:'#goldCard', t:'<b>Statuts de série</b>Beau temps d\u2019affilée : Gold à 7 jours, Platinum à 14, Diamant à 21, Infinite à 30, Légende à 60 et Netzach à 100.'},
     {sel:'.month-nav', t:'<b>Changer de mois</b>Utilise les flèches pour parcourir les mois précédents.'}
   ];
   let tourSteps=[], tourI=0, tourDone=null;
