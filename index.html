@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MathSprint">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -476,6 +476,11 @@ html[data-tier="legende"] #sky::after{content:''; position:absolute; inset:0; po
 @keyframes tw{0%,100%{opacity:1;} 50%{opacity:.6;}}
 .const-card .lit{animation:tw 3.4s ease-in-out infinite;}
 @media (prefers-reduced-motion: reduce){ .const-card .lit{animation:none;} html[data-tier] #sky::after{animation:none;} }
+
+/* Plein écran sous la barre d'état (iPhone installé) : le fond s'étend jusqu'en haut.
+   En thème clair, la barre d'état reste lisible grâce à un bandeau sombre. */
+@media (prefers-color-scheme: light){ html:not([data-theme="dark"]):not([data-skin="infinite"]) body::before{content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:#14161A; z-index:200; pointer-events:none;} }
+html[data-theme="light"]:not([data-skin="infinite"]) body::before{content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:#14161A; z-index:200; pointer-events:none;}
 </style>
 </head>
 <body>
