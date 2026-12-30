@@ -477,31 +477,6 @@ html[data-tier="legende"] #sky::after{content:''; position:absolute; inset:0; po
 .const-card .lit{animation:tw 3.4s ease-in-out infinite;}
 @media (prefers-reduced-motion: reduce){ .const-card .lit{animation:none;} html[data-tier] #sky::after{animation:none;} }
 
-/* Plein écran sous la barre d'état (iPhone installé) : le fond s'étend jusqu'en haut.
-   En thème clair, la barre d'état reste lisible grâce à un bandeau sombre. */
-@media (prefers-color-scheme: light){ html:not([data-theme="dark"]):not([data-skin="infinite"]) body::before{content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:#14161A; z-index:200; pointer-events:none;} }
-html[data-theme="light"]:not([data-skin="infinite"]) body::before{content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:#14161A; z-index:200; pointer-events:none;}
-
-/* ===== Encarts de résultats : version premium sous le thème Infinite ===== */
-html[data-skin="infinite"] .big-cc-grid{gap:14px;}
-html[data-skin="infinite"] .big-cc{position:relative; overflow:hidden; isolation:isolate; padding:20px 8px 16px; border:1px solid rgba(241,199,96,.34); background:linear-gradient(165deg,rgba(30,24,70,.78),rgba(9,7,28,.86)); box-shadow:0 14px 30px -18px rgba(100,80,230,.8), inset 0 1px 0 rgba(255,236,180,.22), inset 0 0 28px rgba(110,90,230,.12);}
-html[data-skin="infinite"] .big-cc.good, html[data-skin="infinite"] .big-cc.bad{background:linear-gradient(165deg,rgba(30,24,70,.78),rgba(9,7,28,.86));}
-html[data-skin="infinite"] .big-cc::before{content:''; position:absolute; left:18%; right:18%; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--cc,#F3CC6B),transparent); opacity:.9;}
-html[data-skin="infinite"] .big-cc::after{content:''; position:absolute; inset:5px; border-radius:12px; border:1px solid rgba(241,199,96,.14); pointer-events:none; z-index:-1;}
-html[data-skin="infinite"] .big-cc.good{--cc:#F3CC6B;}
-html[data-skin="infinite"] .big-cc.bad{--cc:#E9A0AA; border-color:rgba(233,160,170,.3);}
-html[data-skin="infinite"] .big-cc-v{font-family:'Cormorant Garamond','Crimson Text',ui-serif,Georgia,serif; font-weight:600; font-size:54px; line-height:1; letter-spacing:-.01em; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));}
-html[data-skin="infinite"] .big-cc.good .big-cc-v{background-image:linear-gradient(180deg,#FFF6D8,#F3CC6B 58%,#FFE9A8); color:transparent;}
-html[data-skin="infinite"] .big-cc.bad .big-cc-v{background-image:linear-gradient(180deg,#FFE7EA,#E9A0AA 58%,#FFD2D8); color:transparent;}
-html[data-skin="infinite"] .big-cc-l{margin-top:8px; font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#B4A8D8;}
-html[data-skin="infinite"] .big-cc.good .big-cc-l{color:#E8D49A;} html[data-skin="infinite"] .big-cc.bad .big-cc-l{color:#E6B7BE;}
-html[data-skin="infinite"] .big-cc .gl{position:absolute; left:12px; top:10px; font-size:11px; color:var(--cc,#F3CC6B); text-shadow:0 0 8px currentColor;}
-html[data-skin="infinite"] .tap::after{color:rgba(241,199,96,.6);}
-html[data-skin="infinite"] .stat-card{padding:14px 8px 12px; border-color:rgba(241,199,96,.26); background:linear-gradient(165deg,rgba(28,22,66,.7),rgba(9,7,28,.8)); box-shadow:inset 0 1px 0 rgba(255,236,180,.14);}
-html[data-skin="infinite"] .stat-v{font-family:'Cormorant Garamond','Crimson Text',ui-serif,Georgia,serif; font-weight:600; font-size:30px; line-height:1.05; color:#FFF1D0;}
-html[data-skin="infinite"] .stat-l{margin-top:4px; font-size:9.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#B4A8D8;}
-.big-cc .gl{display:none; font-style:normal;}
-html[data-skin="infinite"] .big-cc .gl{display:block;}
 </style>
 </head>
 <body>
