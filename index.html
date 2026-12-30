@@ -358,6 +358,16 @@ button{font-family:inherit; border:none; cursor:pointer;}
 .tour-count{font-size:12px; color:var(--muted);}
 .tour-skip{background:none; border:0; color:var(--muted); font:inherit; font-size:13px; font-weight:600; padding:8px 6px;}
 .tour-next{background:var(--accent); color:#fff; border:0; border-radius:12px; font:inherit; font-size:14px; font-weight:700; padding:9px 18px;}
+.bak-card{border-radius:18px; padding:14px 16px; margin:8px 0 0; border:1px solid var(--line); background:var(--card);}
+.bak-card h3{margin:0 0 4px; font-size:15px;}
+.bak-card p{margin:0 0 10px; font-size:12.5px; color:var(--muted); line-height:1.45;}
+.bak-row{display:flex; gap:8px;}
+.bak-row button{flex:1; border-radius:12px; padding:11px 8px; font:inherit; font-size:13.5px; font-weight:700; border:1px solid var(--line); background:none; color:inherit;}
+.bak-row button.main{background:var(--accent,#3b82f6); border-color:transparent; color:#fff;}
+.bak-card textarea{display:none; width:100%; box-sizing:border-box; margin-top:10px; height:84px; border-radius:10px; border:1px solid var(--line); background:transparent; color:inherit; font:11px/1.35 ui-monospace,monospace; padding:8px; resize:none;}
+.bak-card textarea.on{display:block;}
+.bak-go{display:none; width:100%; margin-top:8px; border-radius:12px; padding:11px; font:inherit; font-weight:700; font-size:13.5px; border:0; background:var(--accent,#3b82f6); color:#fff;}
+.bak-go.on{display:block;}
 .guide-link{display:block; width:100%; margin-top:6px; background:none; border:1px dashed var(--line); color:var(--muted); border-radius:14px; padding:12px; font:inherit; font-size:13px; font-weight:600;}
 
 /* Pas de barre de défilement visible (Android) */
@@ -619,6 +629,14 @@ html[data-tier="legende"] #sky::after{content:''; position:absolute; inset:0; po
       <div class="row-line"><span>Temps d'entraînement</span><span class="v" id="stTime">0 min</span></div>
       <div class="row-line"><span>Précision moyenne</span><span class="v" id="stAcc">—</span></div>
       <div class="row-line"><span>Meilleur score</span><span class="v" id="stBest">—</span></div>
+      <button class="guide-link" id="bakLink">Sauvegarder / restaurer ma progression</button>
+      <div class="bak-card" id="bakCard" style="display:none">
+        <h3>Sauvegarde de ta progression</h3>
+        <p>Une réinstallation efface les données. Copie ton code et garde-le (Notes, Messages…), puis recolle-le pour tout retrouver.</p>
+        <div class="bak-row"><button class="main" id="bakSave">Sauvegarder</button><button id="bakRestore">Restaurer</button></div>
+        <textarea id="bakText" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+        <button class="bak-go" id="bakGo">Valider la restauration</button>
+      </div>
       <button class="guide-link" id="guideBtn">Revoir le guide des boutons</button>
     </div>
   </div>
@@ -1704,6 +1722,27 @@ function galaxy(){
     el.innerHTML='<div class="ct">Le Veilleur</div><span class="cnt">'+n+' / 8</span><div class="cs">Chaque étoile récompense la rigueur : des parties sans erreur, du rythme, de la constance.</div>'+svg+'<div class="cinfo">'+info+'</div>';
     el.querySelectorAll('.cstar').forEach(g=>{ g.onclick=()=>{ constSel=+g.dataset.i; renderConst(); }; });
   }
+  (function(){
+    $('bakLink').onclick=()=>{ const c=$('bakCard'); const o=c.style.display==='none'; c.style.display=o?'block':'none'; if(o) c.scrollIntoView({behavior:'smooth',block:'center'}); };
+    const ta=$('bakText'), go=$('bakGo'); let mode='';
+    $('bakSave').onclick=async ()=>{
+      const code='MS1:'+btoa(unescape(encodeURIComponent(localStorage.getItem('ms_data')||'{}')));
+      mode='save'; go.classList.remove('on'); ta.classList.add('on'); ta.value=code;
+      let ok=false; try{ await navigator.clipboard.writeText(code); ok=true; }catch(e){}
+      if(!ok){ ta.focus(); ta.select(); }
+      toast(ok?'Code copié — colle-le dans Notes':'Sélectionne et copie le code');
+    };
+    $('bakRestore').onclick=()=>{ mode='restore'; ta.value=''; ta.classList.add('on'); go.classList.add('on'); ta.placeholder='Colle ici ton code MS1:…'; ta.focus(); };
+    go.onclick=()=>{
+      try{
+        const v=ta.value.trim(); if(!v.startsWith('MS1:')) throw 0;
+        const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));
+        if(!d||typeof d!=='object'||!Array.isArray(d.sessions)) throw 0;
+        if(!confirm('Remplacer la progression actuelle par celle du code ?')) return;
+        localStorage.setItem('ms_data',JSON.stringify(d)); location.reload();
+      }catch(e){ toast('Code invalide'); }
+    };
+  })();
   function openStats(){
     const n=new Date(); viewY=n.getFullYear(); viewM=n.getMonth();
     renderGold(); renderConst(); renderMonth();
