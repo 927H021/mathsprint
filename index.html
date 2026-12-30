@@ -837,7 +837,7 @@ function galaxy(){
     }
   }
   const INTRO={
-    infinite:['Infinite','30 jours de beau temps d\u2019affilée','Tu entres dans l\u2019infini. L\u2019application a changé d\u2019univers : elle gardera cet habit tant que ta série tiendra.'],
+    infinite:['Infinite','30 jours de beau temps d\u2019affilée','Tu entres dans l\u2019infini. L\u2019application a changé d\u2019univers : elle gardera cet habit tant que ta série tiendra. La constellation « Le Veilleur » t\u2019attend dans les statistiques.'],
     eternel:['Netzach','100 jours de beau temps d\u2019affilée','Netzach, l\u2019éternité : une aurore s\u2019est levée sur ton ciel. Très peu de joueurs vont aussi loin, continue de la faire briller.'],
     legende:['Légende','60 jours de beau temps d\u2019affilée','Tu rejoins les étoiles les plus brillantes du ciel. Ta série est devenue une légende.']
   };
@@ -1296,7 +1296,7 @@ function galaxy(){
     paintResults(data.lastRun);
     refreshHome();
     show('results');
-    { const nl=STARS.filter(S=>litSet().has(S.id)&&!litBefore.has(S.id)); if(nl.length) setTimeout(()=>toast('✦ Nouvelle étoile dans ta constellation : « '+nl.map(S=>S.n).join(' », « ')+' » !'),900); }
+    { const nl=STARS.filter(S=>litSet().has(S.id)&&!litBefore.has(S.id)); if(nl.length && constUnlocked()) setTimeout(()=>toast('✦ Nouvelle étoile dans ta constellation : « '+nl.map(S=>S.n).join(' », « ')+' » !'),900); }
   }
 
   function paintResults(r){
@@ -1674,10 +1674,12 @@ function galaxy(){
   ];
   const STAR_XY=[[34,132],[82,84],[136,108],[170,50],[216,92],[262,54],[288,126],[206,152]];
   const STAR_LINES=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,4],[2,7]];
+  function constUnlocked(){ const T=TIERS.find(x=>x.key==='infinite'); return !!T && sunnyRuns().best>=T.min; }
   function litSet(){ return new Set(STARS.filter(s=>s.v()>=s.t).map(s=>s.id)); }
   let litBefore=litSet(), constSel=null;
   function renderConst(){
     const el=$('constCard'); if(!el) return;
+    el.style.display=constUnlocked()?'':'none'; if(!constUnlocked()) return;
     const lit=litSet(), n=lit.size, done=n===STARS.length;
     el.classList.toggle('done',done);
     let svg='<svg viewBox="0 34 320 146" role="img" aria-label="Constellation du Veilleur">';
