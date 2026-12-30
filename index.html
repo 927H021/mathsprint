@@ -1667,7 +1667,7 @@ function galaxy(){
     {id:'enc',n:'Enchaîné',    d:'5 parties sans erreur d\u2019affilée',          t:5,  v:()=>runClean(data.sessions||[])},
     {id:'end',n:'Endurance',   d:'Une partie de 120 s sans erreur',              t:1,  v:()=>(data.sessions||[]).filter(s=>s.dur>=120&&cleanG(s)).length},
     {id:'ecl',n:'Éclair',      d:'Une partie sans erreur à 40 réponses/min ou plus', t:1, v:()=>(data.sessions||[]).filter(s=>cleanG(s)&&s.rpm>=40).length},
-    {id:'sou',n:'Souffle',     d:'Une partie sans erreur avec 35 bonnes réponses ou plus', t:1, v:()=>(data.sessions||[]).filter(s=>cleanG(s)&&okOf(s)>=35).length},
+    {id:'reb',n:'Rebond',      d:'5 rebonds : une partie sans erreur juste après une partie avec erreur', t:5, v:()=>{ const A=data.sessions||[]; let c=0; for(let i=1;i<A.length;i++) if((A[i-1].err||0)>0 && cleanG(A[i])) c++; return c; }},
     {id:'inv',n:'Renversant',  d:'10 parties sans erreur en mode inversé',       t:10, v:()=>cntClean(data.invSessions||[])},
     {id:'ass',n:'Assiduité',   d:'T\u2019entraîner 30 jours différents',          t:30, v:()=>new Set([...(data.sessions||[]),...(data.invSessions||[])].map(s=>s.d)).size}
   ];
